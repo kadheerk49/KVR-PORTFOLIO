@@ -5,6 +5,7 @@ import { SiGithub, SiReddit, SiTelegram } from 'react-icons/si';
 import { FadeIn } from '../components/FadeIn';
 import SpecularButton from '../components/SpecularButton';
 import { ElectricBorder } from '../components/ElectricBorder';
+import { ScrollStack, ScrollStackItem } from '../components/ScrollStack';
 import { FeaturedProjectCard } from '../components/FeaturedProjectCard';
 import { ProjectCarouselMobile } from '../components/ProjectCarouselMobile';
 import { CredentialFanDeck } from '../components/CredentialFanDeck';
@@ -50,57 +51,26 @@ export function ProjectsSection() {
           <ProjectCarouselMobile projects={portfolioData.projects} />
         </div>
 
-        {/* Desktop View: Quick-Jump Index + Non-Overlapping Architectural Cards */}
+        {/* Desktop View: Sticky Scroll Stack with Opaque Architectural Project Sheets */}
         <div className="hidden md:block">
-          <nav
-            aria-label="Featured projects index"
-            className="flex flex-wrap items-center justify-center gap-2 mb-10"
-          >
+          <ScrollStack>
             {portfolioData.projects.map((project) => (
-              <a
-                key={project.number}
-                href={`#project-${project.number}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document
-                    .getElementById(`project-${project.number}`)
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#090d16] border border-white/15 px-3.5 py-2 text-xs text-slate-300 transition-colors duration-200 hover:border-sky-400/50 hover:text-white active:scale-[0.98]"
-              >
-                <span className="font-mono text-[11px] text-sky-400 tabular-nums">
-                  {project.number}
-                </span>
-                <span className="font-medium truncate max-w-[190px]">
-                  {project.title.split(':')[0]}
-                </span>
-              </a>
+              <ScrollStackItem key={project.number}>
+                <FeaturedProjectCard project={project} />
+              </ScrollStackItem>
             ))}
-          </nav>
-
-          <div className="flex flex-col gap-8">
-            {portfolioData.projects.map((project) => (
-              <FeaturedProjectCard
-                key={project.number}
-                id={`project-${project.number}`}
-                project={project}
-              />
-            ))}
-          </div>
+          </ScrollStack>
         </div>
 
-        {/* Patents — 3D Holographic Patent Vault & Architectural Registry */}
+        {/* Patents */}
         <FadeIn delay={0.3} duration={0.8} y={40}>
           <div className="mt-28">
             <div className="flex flex-col items-center justify-center text-center mb-12">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-sky-400 font-medium mb-3">
-                Intellectual Property
-              </span>
               <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                 Patents <span className="accent-gradient-text font-medium">Filed</span>
               </h3>
               <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Published Indian patent applications with Vellore Institute of Technology — interactive 3D perspective dockets, kinetic claim inspector &amp; verified gazette records.
+                Published Indian patent applications filed with Vellore Institute of Technology.
               </p>
             </div>
 
@@ -111,14 +81,14 @@ export function ProjectsSection() {
           </div>
         </FadeIn>
 
-        {/* Certifications — 3D Executive Credential Fan Deck */}
+        {/* Certifications */}
         <FadeIn delay={0.3} duration={0.8} y={40}>
           <div id="certifications" className="mt-28 scroll-mt-24">
             <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white text-center tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Professional <span className="accent-gradient-text font-medium">Credentials</span>
             </h3>
             <p className="text-center text-sm sm:text-base text-slate-400 mb-14 tracking-wide max-w-xl mx-auto">
-              Interactive 3D verified access passes — hover or click cards to inspect official accreditations
+              Interactive 3D verified access passes: hover or click cards to inspect official accreditations.
             </p>
 
             <CredentialFanDeck
