@@ -5,7 +5,6 @@ import { SiGithub, SiReddit, SiTelegram } from 'react-icons/si';
 import { FadeIn } from '../components/FadeIn';
 import SpecularButton from '../components/SpecularButton';
 import { ElectricBorder } from '../components/ElectricBorder';
-import { ScrollStack, ScrollStackItem } from '../components/ScrollStack';
 import { FeaturedProjectCard } from '../components/FeaturedProjectCard';
 import { ProjectCarouselMobile } from '../components/ProjectCarouselMobile';
 import { CredentialFanDeck } from '../components/CredentialFanDeck';
@@ -51,15 +50,43 @@ export function ProjectsSection() {
           <ProjectCarouselMobile projects={portfolioData.projects} />
         </div>
 
-        {/* Desktop View: Sticky Scroll Stack with Architectural Project Sheets */}
+        {/* Desktop View: Quick-Jump Index + Non-Overlapping Architectural Cards */}
         <div className="hidden md:block">
-          <ScrollStack>
+          <nav
+            aria-label="Featured projects index"
+            className="flex flex-wrap items-center justify-center gap-2 mb-10"
+          >
             {portfolioData.projects.map((project) => (
-              <ScrollStackItem key={project.number}>
-                <FeaturedProjectCard project={project} />
-              </ScrollStackItem>
+              <a
+                key={project.number}
+                href={`#project-${project.number}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById(`project-${project.number}`)
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#090d16] border border-white/15 px-3.5 py-2 text-xs text-slate-300 transition-colors duration-200 hover:border-sky-400/50 hover:text-white active:scale-[0.98]"
+              >
+                <span className="font-mono text-[11px] text-sky-400 tabular-nums">
+                  {project.number}
+                </span>
+                <span className="font-medium truncate max-w-[190px]">
+                  {project.title.split(':')[0]}
+                </span>
+              </a>
             ))}
-          </ScrollStack>
+          </nav>
+
+          <div className="flex flex-col gap-8">
+            {portfolioData.projects.map((project) => (
+              <FeaturedProjectCard
+                key={project.number}
+                id={`project-${project.number}`}
+                project={project}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Patents — 3D Holographic Patent Vault & Architectural Registry */}
