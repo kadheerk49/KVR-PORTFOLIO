@@ -232,7 +232,7 @@ export const portfolioData: PortfolioData = {
       status: 'ongoing',
       domain: 'AI & Automation',
       description:
-        'A decision engine where a context analyzer scores every incoming business request 0-10 with full explanations, a planner agent decomposes it into sub-tasks, and five specialized agents (support, leads, scheduling, finance, inventory) execute through n8n — with human-in-the-loop gates on high-priority and negative-sentiment cases.',
+        'A decision engine where a context analyzer scores every incoming business request 0-10 with full explanations, a planner agent decomposes it into sub-tasks, and five specialized agents (support, leads, scheduling, finance, inventory) execute through n8n, with human-in-the-loop gates on high-priority and negative-sentiment cases.',
       highlights: [
         'Novelty 1: prioritization engine scoring urgency, client tier, revenue impact & sentiment',
         'Five specialized agents incl. RAG support answering with citations and escalation rules',
@@ -255,7 +255,7 @@ export const portfolioData: PortfolioData = {
       status: 'shipped',
       domain: 'Data Science & NLP',
       description:
-        'An end-to-end misinformation analysis platform that fuses five evidence layers — BERT semantics, VADER emotional-manipulation detection, speaker reliability history, live fact-check cross-referencing, and epidemic-style rumor modeling — into one adaptive 0-100 credibility index with publish/flag/review/block recommendations.',
+        'An end-to-end misinformation analysis platform that fuses five evidence layers (BERT semantics, VADER emotional-manipulation detection, speaker reliability history, live fact-check cross-referencing, and epidemic rumor modeling) into one adaptive 0-100 credibility index with publish, flag, review, and block recommendations.',
       highlights: [
         'Adaptive Evidence Fusion engine blends five layers into one calibrated score',
         'BERT classifier + TF-IDF/Random-Forest baselines trained on the LIAR benchmark',
@@ -281,7 +281,7 @@ export const portfolioData: PortfolioData = {
       status: 'completed',
       domain: 'GPU Programming',
       description:
-        'A CUDA research study benchmarking the complete kernel-fusion spectrum on a 5-stage real-time forex tick pipeline over 71.7M institutional EUR/USD ticks — collapsing five kernels into one shared-memory mega-kernel on a GTX 1650.',
+        'A CUDA research study benchmarking the complete kernel-fusion spectrum on a 5-stage real-time forex tick pipeline over 71.7M institutional EUR/USD ticks, collapsing five kernels into one shared-memory mega-kernel on a GTX 1650.',
       highlights: [
         'Fully fused mega-kernel sustains 1.06 billion ticks/second on 1M real ticks',
         '158.09x speedup over single-thread CPU, 5.0x over the unfused GPU baseline',
@@ -302,14 +302,14 @@ export const portfolioData: PortfolioData = {
     },
     {
       number: '04',
-      title: 'AnatoLens — AR Dissection',
+      title: 'AnatoLens: AR Dissection',
       tagline: 'Markerless Mobile AR with a Context-Grounded LLM Tutor',
       status: 'prototype',
       domain: 'AR/VR & Mobile',
       description:
         'An Android augmented-reality platform that turns a commodity phone into an interactive dissection table: a life-sized procedural anatomy figure anchored by ARCore, a virtual clipping plane that slices the body along any axis, and an AI tutor that answers questions grounded in exactly the structure you tapped.',
       highlights: [
-        'Markerless ARCore plane detection — no headset, no marker cards, no downloads',
+        'Markerless ARCore plane detection with no headset, marker cards, or downloads',
         'Real-time clipping plane reveals sagittal, axial and coronal cross-sections',
         'Four toggleable systems: skeletal, muscular, nervous and colour-coded organs',
         'Context-grounded LLM tutor plus a fully offline MBBS-level MCQ bank',
@@ -329,11 +329,11 @@ export const portfolioData: PortfolioData = {
     {
       number: '05',
       title: 'Interactive 3D Portfolio',
-      tagline: 'This very site — WebGL shaders, gooey physics, hand-tuned design',
+      tagline: 'Custom WebGL shaders, gooey physics, and hand-tuned dark UI',
       status: 'shipped',
       domain: 'UI/UX & Creative Development',
       description:
-        'A single-page portfolio built from scratch as a showcase of craft: a GLSL aurora background, shader-driven specular buttons, a gooey navigation pill with particle physics, a scroll-stacking project deck and a card-swap skills explorer — all on a custom dark design system tuned for performance and reduced-motion accessibility.',
+        'A single-page portfolio built from scratch as a showcase of craft: a GLSL aurora background, shader-driven specular buttons, a gooey navigation pill with particle physics, a scroll-stacking project deck and a card-swap skills explorer on a custom dark design system tuned for performance and reduced-motion accessibility.',
       highlights: [
         'Custom GLSL shaders: aurora background and specular light-tracing buttons',
         'Gooey navigation with a WebGL metaball pill and particle transitions',

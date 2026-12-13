@@ -1,37 +1,17 @@
 import { useEffect, useState, lazy, Suspense, type FormEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, MessageSquare, Send, User } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { Linkedin, Mail, Send, User } from 'lucide-react';
 import { SiGithub, SiReddit, SiTelegram } from 'react-icons/si';
 import { FadeIn } from '../components/FadeIn';
 import SpecularButton from '../components/SpecularButton';
 import { ElectricBorder } from '../components/ElectricBorder';
 import { ScrollStack, ScrollStackItem } from '../components/ScrollStack';
-import { SkillIcon } from '../components/SkillIcon';
+import { FeaturedProjectCard } from '../components/FeaturedProjectCard';
 import { ProjectCarouselMobile } from '../components/ProjectCarouselMobile';
 import { CredentialFanDeck } from '../components/CredentialFanDeck';
 import { PatentVault } from '../components/PatentVault';
-import { portfolioData, type ProjectStatus } from '../data/portfolio';
+import { portfolioData } from '../data/portfolio';
 const PdfViewerModal = lazy(() => import('../components/PdfViewerModal'));
-
-
-const STATUS_STYLES: Record<ProjectStatus, { label: string; className: string }> = {
-  ongoing: {
-    label: 'Ongoing',
-    className: 'bg-amber-400/10 border-amber-400/40 text-amber-300',
-  },
-  shipped: {
-    label: 'Shipped',
-    className: 'bg-emerald-400/10 border-emerald-400/40 text-emerald-300',
-  },
-  completed: {
-    label: 'Completed',
-    className: 'bg-sky-400/10 border-sky-400/40 text-sky-300',
-  },
-  prototype: {
-    label: 'Prototype',
-    className: 'bg-violet-400/10 border-violet-400/40 text-violet-300',
-  },
-};
 
 export function ProjectsSection() {
   const [openPatent, setOpenPatent] = useState<number | null>(null);
@@ -61,134 +41,24 @@ export function ProjectsSection() {
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-light text-white mb-4 text-center tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
             Featured Projects
           </h2>
-          <p className="text-center text-sm sm:text-base text-slate-300 mb-16 tracking-wide">
-            Real systems I built —{' '}
-            <span className="accent-gradient-text font-medium">
-              agents, models, kernels and augmented reality
-            </span>
+          <p className="text-center text-sm sm:text-base text-slate-300 mb-16 tracking-wide max-w-2xl mx-auto">
+            Production systems engineered across multi-agent orchestration, NLP verification, CUDA kernels, and mobile AR.
           </p>
         </FadeIn>
 
-        {/* Mobile View: Horizontal 3D Touch Snap Carousel — Zero vertical scroll jamming */}
+        {/* Mobile View: Horizontal Snap Carousel preserving vertical scroll */}
         <div className="block md:hidden">
           <ProjectCarouselMobile projects={portfolioData.projects} />
         </div>
 
-        {/* Desktop View: Cinematic 3D Sticky Scroll Deck */}
+        {/* Desktop View: Sticky Scroll Stack with Architectural Project Sheets */}
         <div className="hidden md:block">
           <ScrollStack>
-          {portfolioData.projects.map((project) => {
-            const status = STATUS_STYLES[project.status];
-            return (
+            {portfolioData.projects.map((project) => (
               <ScrollStackItem key={project.number}>
-                <motion.div
-                  initial={{ opacity: 0, y: 70, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="bg-slate-950/90 backdrop-blur-2xl p-8 lg:p-10 rounded-3xl border border-white/20 hover:border-white/40 transition-colors duration-300 shadow-2xl">
-                  {/* header row */}
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-6">
-                    <span className="text-2xl sm:text-4xl font-light text-sky-400">
-                      {project.number}
-                    </span>
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase ${status.className}`}>
-                      <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-                      {status.label}
-                    </span>
-                    <span className="ml-auto inline text-[9px] sm:text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-slate-500">
-                      {project.domain}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col lg:flex-row gap-4 sm:gap-10 items-start">
-                    {/* content column */}
-                    <div className="w-full min-w-0">
-                      <h3 className="text-xl sm:text-3xl font-medium text-white tracking-wide mb-1 sm:mb-1.5">
-                        {project.title}
-                      </h3>
-                      <p className="accent-gradient-text text-xs sm:text-[15px] font-medium mb-2.5 sm:mb-4">
-                        {project.tagline}
-                      </p>
-                      <p className="text-xs sm:text-[15px] text-slate-300 leading-relaxed mb-3 sm:mb-5">
-                        {project.description}
-                      </p>
-
-                      {/* highlights */}
-                      <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-1.5 sm:gap-y-2 mb-3.5 sm:mb-6">
-                        {project.highlights.map((highlight) => (
-                          <li key={highlight} className="flex gap-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400/80" />
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* metrics */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mb-3.5 sm:mb-6">
-                        {project.metrics.map((metric) => (
-                          <motion.div
-                            key={metric.label}
-                            whileHover={{ y: -3 }}
-                            transition={{ duration: 0.25 }}
-                            className="rounded-xl bg-white/[0.04] border border-white/10 px-2.5 py-2 sm:px-3 sm:py-2.5"
-                          >
-                            <div className="text-sm sm:text-lg font-bold accent-gradient-text leading-tight">
-                              {metric.value}
-                            </div>
-                            <div className="text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.12em] uppercase text-slate-500 mt-0.5">
-                              {metric.label}
-                            </div>
-                          </motion.div>
-                        ))}
-                      </div>
-
-                      {/* stack chips */}
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3.5 sm:mb-6">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-lg bg-white/[0.05] border border-white/10 px-2 py-1 sm:px-2.5 sm:py-1.5 text-[10.5px] sm:text-[11.5px] font-medium text-slate-300"
-                          >
-                            <SkillIcon name={tech} size={13} className="text-sky-300/90 shrink-0" />
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* links */}
-                      <div className="flex flex-wrap gap-2.5 sm:gap-3">
-                        {project.links.map((link) =>
-                          link.external ? (
-                            <a
-                              key={link.label}
-                              href={link.href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-sky-400/15 border border-sky-400/40 px-5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-sky-200 transition-all duration-300 hover:bg-sky-400/25 hover:border-sky-400/60 hover:text-white hover:-translate-y-0.5 shadow-[0_4px_16px_rgba(56,189,248,0.15)]"
-                            >
-                              <Github size={14} />
-                              {link.label}
-                            </a>
-                          ) : (
-                            <a
-                              key={link.label}
-                              href={link.href}
-                              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/[0.06] border border-white/15 px-5 py-2.5 text-xs font-bold tracking-[0.12em] uppercase text-slate-200 transition-all duration-300 hover:border-sky-400/50 hover:text-white hover:-translate-y-0.5"
-                            >
-                              <MessageSquare size={14} className="text-sky-300" />
-                              {link.label}
-                            </a>
-                          ),
-                        )}
-                      </div>
-                    </div>
-
-                  </div>
-                </motion.div>
+                <FeaturedProjectCard project={project} />
               </ScrollStackItem>
-            );
-          })}
+            ))}
           </ScrollStack>
         </div>
 
