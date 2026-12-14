@@ -133,11 +133,11 @@ export function Aurora(props: AuroraProps) {
 
     const init = () => {
       try {
-        const renderer = new Renderer({
-          alpha: true,
-          premultipliedAlpha: true,
-          antialias: true
-        });
+        const canvas = document.createElement('canvas');
+        const contextAttributes = { alpha: true, premultipliedAlpha: true, depth: false, antialias: false };
+        // The shader uses GLSL ES 3. Keep the CSS backdrop when WebGL 2 is unavailable.
+        if (!canvas.getContext('webgl2', contextAttributes)) return;
+        const renderer = new Renderer({ canvas, ...contextAttributes });
         const gl = renderer.gl;
         gl.clearColor(0, 0, 0, 0);
         gl.enable(gl.BLEND);
@@ -150,9 +150,11 @@ export function Aurora(props: AuroraProps) {
         // canvas composites solid white on some GPUs, which would wash the
         // whole fixed background — hide it immediately instead, allow the
         // browser to restore, and rebuild when it does.
+        let animateId = 0;
         const onLost = (e: Event) => {
           e.preventDefault();
           gl.canvas.style.display = 'none';
+          cancelAnimationFrame(animateId);
         };
         const onRestored = () => {
           cleanupInner?.();
@@ -210,21 +212,14 @@ export function Aurora(props: AuroraProps) {
         const mesh = new Mesh(gl, { geometry, program });
         ctn.appendChild(gl.canvas);
 
-        let animateId = 0;
+        let lastFrame = -Infinity;
         const update = (t: number) => {
           animateId = requestAnimationFrame(update);
+          if (t - lastFrame < 28) return;
+          lastFrame = t;
           const { time = t * 0.01, speed = 1.0 } = propsRef.current;
-          if (program) {
-            program.uniforms.uTime.value = time * speed * 0.1;
-            program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? amplitude;
-            program.uniforms.uBlend.value = propsRef.current.blend ?? blend;
-            const stops = propsRef.current.colorStops ?? colorStops;
-            program.uniforms.uColorStops.value = stops.map((hex: string) => {
-              const c = new Color(hex);
-              return [c.r, c.g, c.b];
-            });
-            renderer.render({ scene: mesh });
-          }
+          if (program) program.uniforms.uTime.value = time * speed * 0.1;
+          renderer.render({ scene: mesh });
         };
         animateId = requestAnimationFrame(update);
 

@@ -1,4 +1,4 @@
-# 👋 KADHEER VEL RAJ N — Interactive Portfolio
+# Kadheer Vel Raj N — Interactive 3D Portfolio
 
 > Data Science Creator — Intelligent Automation · n8n AI Workflows · Quantitative Financial Market Systems
 
@@ -16,25 +16,23 @@
 
 | Section | What's inside |
 |---------|---------------|
-| 🎬 **Hero** | Giant kinetic headline, floating 3D avatar with ambient glow, cascading-chevron scroll cue |
-| 🧭 **Navbar** | Particle-burst active pill (goo shader effect), dock-magnify links, IntersectionObserver scroll-spy, auto-hides on the hero |
-| 🧠 **Skills** | Tabbed explorer — 10 categories, 90+ skills, real brand icons (Simple Icons + Lucide) |
-| 🛠️ **Services** | Bento card grid with gradient icon tiles and hover glow |
-| 👤 **About** | Interactive black-&-white portrait gallery with thumbnail switcher, icon tag pills |
-| 💼 **Projects** | GPU-accelerated sticky scroll-stack cards with image galleries |
-| ✉️ **Contact** | Two-column layout inside an animated electric border — message form, contact details, social profile pills (GitHub · Reddit · Email · Telegram) |
+| Hero | WebGL aurora and a layered 3D portrait that follows the pointer |
+| Projects | Scroll-driven stack on desktop and a swipeable carousel on smaller screens |
+| Skills | Domain explorer with keyboard controls and a card that tilts |
+| Patents | Flip cards with patent details and official PDFs |
+| Credentials | Fanned 3D deck with issuer verification links and a keyboard-accessible PDF viewer |
+| About and contact | Portrait gallery, direct email, and social links |
 
 ## 🎨 Design System
 
-- **Custom WebGL effects** — aurora shader background (`ogl`), specular light-tracing buttons with shortest-path angle physics
-- **Glassmorphism** — frosted cards, backdrop blur, layered borders on a deep-dark canvas
-- **Motion** — Framer Motion springs/staggers everywhere, tuned for `prefers-reduced-motion`
+- **WebGL** — the Aurora shader runs through `ogl`. The background keeps its colors with a static treatment when motion is paused, reduced motion is enabled, or WebGL is unavailable.
+- **Depth** — layered 3D portrait, scroll-driven perspective, glass navigation, and pointer-reactive cards.
 
 ## 🛠️ Tech Stack
 
 - **Framework** — React 19 + TypeScript + Vite
 - **Styling** — Tailwind CSS with a custom dark design system
-- **Graphics & Motion** — WebGL (`ogl`) · Framer Motion · Canvas 2D
+- **Graphics & Motion** — WebGL (`ogl`), Framer Motion, and CSS 3D transforms
 - **Icons** — Lucide + Simple Icons (`react-icons`)
 - **Testing** — Vitest (shader-math regression tests)
 - **CI/CD** — GitHub Actions → GitHub Pages on every push to `main`
@@ -43,7 +41,7 @@
 
 ```
 src/
-├── components/     # Aurora, Navbar, SpecularButton, ElectricBorder, SkillIcon…
+├── components/     # Aurora, TiltedCard, project stack, patent and credential decks
 ├── sections/       # Hero, About, Skills, Services, Projects
 ├── data/           # portfolio.ts — all content lives here (edit-friendly)
 └── utils/          # shader math helpers + tests

@@ -59,7 +59,7 @@ export function ProjectCarouselMobile({ projects }: ProjectCarouselMobileProps) 
     const target = el.children[index] as HTMLElement;
     el.scrollTo({
       left: target.offsetLeft - 16,
-      behavior: 'smooth',
+      behavior: 'auto',
     });
     setActiveIndex(index);
   };
@@ -112,7 +112,8 @@ export function ProjectCarouselMobile({ projects }: ProjectCarouselMobileProps) 
         ref={containerRef}
         className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-4 pb-3 pt-1 scroll-smooth no-scrollbar"
         style={{
-          scrollSnapType: 'x mandatory',
+          scrollPaddingInlineStart: '1rem',
+          paddingInlineEnd: 'max(1rem, calc(100% - min(86vw, 360px) - 1rem))',
           overscrollBehaviorX: 'contain',
           overscrollBehaviorY: 'auto',
           touchAction: 'auto',
@@ -125,7 +126,7 @@ export function ProjectCarouselMobile({ projects }: ProjectCarouselMobileProps) 
           return (
             <article
               key={project.number}
-              className={`w-[86vw] max-w-[360px] shrink-0 snap-center rounded-2xl bg-[#090d16] border transition-all duration-300 p-5 shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col justify-between min-h-[460px] ${
+              className={`w-[86vw] max-w-[360px] shrink-0 snap-start rounded-2xl bg-[#090d16] border transition-all duration-300 p-5 shadow-[0_18px_40px_rgba(0,0,0,0.6)] flex flex-col justify-between min-h-[460px] ${
                 isActive ? 'border-white/25' : 'border-white/10 opacity-80'
               }`}
               style={{ touchAction: 'auto' }}

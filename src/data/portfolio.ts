@@ -232,7 +232,7 @@ export const portfolioData: PortfolioData = {
       status: 'ongoing',
       domain: 'AI & Automation',
       description:
-        'A decision engine where a context analyzer scores every incoming business request 0-10 with full explanations, a planner agent decomposes it into sub-tasks, and five specialized agents (support, leads, scheduling, finance, inventory) execute through n8n, with human-in-the-loop gates on high-priority and negative-sentiment cases.',
+        'The system scores incoming business requests, breaks them into tasks, and routes them to five specialist agents through n8n. High-priority requests or those with negative sentiment go to a person for review.',
       highlights: [
         'Novelty 1: prioritization engine scoring urgency, client tier, revenue impact & sentiment',
         'Five specialized agents incl. RAG support answering with citations and escalation rules',
@@ -255,7 +255,7 @@ export const portfolioData: PortfolioData = {
       status: 'shipped',
       domain: 'Data Science & NLP',
       description:
-        'An end-to-end misinformation analysis platform that fuses five evidence layers (BERT semantics, VADER emotional-manipulation detection, speaker reliability history, live fact-check cross-referencing, and epidemic rumor modeling) into one adaptive 0-100 credibility index with publish, flag, review, and block recommendations.',
+        'The engine combines a text classifier, speaker history, fact-check matches, sentiment analysis, and a model of how a rumor spreads. It returns a credibility score and recommends whether to publish, flag, review, or block the claim.',
       highlights: [
         'Adaptive Evidence Fusion engine blends five layers into one calibrated score',
         'BERT classifier + TF-IDF/Random-Forest baselines trained on the LIAR benchmark',

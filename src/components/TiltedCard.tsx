@@ -271,7 +271,7 @@ const TiltedCard = ({
       time += dt;
       let busy = false;
 
-      const amplitude = s.amplitude * (reduced ? 0.3 : 1);
+      const amplitude = reduced ? 0 : s.amplitude;
       const hovering = pointer.inside && pointer.mouse;
       const touching = press.active && !pointer.mouse;
       const following = hovering || touching || (s.trackWindow && pointer.seen && !coarse);
@@ -280,7 +280,7 @@ const TiltedCard = ({
       if (following) {
         inputX = pointer.nx;
         inputY = pointer.ny;
-      } else if (tilt.live && s.gyroscope) {
+      } else if (tilt.live && s.gyroscope && !reduced) {
         inputX = clamp((tilt.gamma - tilt.baseGamma) / 22, -1, 1);
         inputY = clamp((tilt.beta - tilt.baseBeta) / 22, -1, 1);
         tilt.baseGamma += (tilt.gamma - tilt.baseGamma) * (1 - Math.exp(-dt / 4));
@@ -313,7 +313,9 @@ const TiltedCard = ({
           dt,
         ) || busy;
       busy = step(state, 'lift', lifted, omega, Math.max(zeta, 0.85), dt) || busy;
-      busy = step(state, 'flip', s.flipped ? 180 : 0, reduced ? 18 : 9.5, 0.72, dt) || busy;
+      const flipAngle = s.flipped ? 180 : 0;
+      if (reduced) state.flip = flipAngle;
+      else busy = step(state, 'flip', flipAngle, 9.5, 0.72, dt) || busy;
       busy = step(state, 'press', press.active && !press.moved && s.interactive ? 1 : 0, 26, 0.8, dt) || busy;
       if (settle && opacity < 1) {
         opacity = Math.min(1, opacity + dt / 0.45);
@@ -322,7 +324,7 @@ const TiltedCard = ({
 
       const active = lifted > 0 || state.lift > 0.01;
       if (active !== figure.hasAttribute('data-active')) figure.toggleAttribute('data-active', active);
-      const scale = 1 + (s.scale - 1) * state.lift - 0.02 * state.press;
+      const scale = reduced ? 1 : 1 + (s.scale - 1) * state.lift - 0.02 * state.press;
       const rx = state.rx;
       const ry = state.ry;
       const radiansX = (rx * Math.PI) / 180;
@@ -591,7 +593,7 @@ const TiltedCard = ({
       tabIndex={interactive ? 0 : undefined}
       role={interactive ? 'button' : undefined}
       aria-pressed={flippable ? isFlipped : undefined}
-      aria-label={interactive ? captionText || altText : undefined}
+      aria-label={interactive ? altText : undefined}
       onClick={interactive ? activate : undefined}
       onKeyDown={onKeyDown}
     >
@@ -613,7 +615,7 @@ const TiltedCard = ({
           } as CSSProperties
         }
       >
-        <div className="tilted-card__face tilted-card__front absolute inset-0 isolate overflow-hidden rounded-[var(--tc-radius)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]">
+        <div className="tilted-card__face tilted-card__front absolute inset-0 isolate overflow-hidden rounded-[var(--tc-radius)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]" aria-hidden={isFlipped || undefined}>
           {imageSrc && (
             <img
               className="pointer-events-none absolute block max-w-none object-cover"
