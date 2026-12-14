@@ -1,23 +1,71 @@
+import { useEffect, useRef, useState } from 'react';
+import GooeyNav from './GooeyNav';
+
 const navItems = [
-  { label: 'Work', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Credentials', href: '#certifications', desktopOnly: true },
-  { label: 'Contact', href: '#contact' },
+  { label: 'PROJECTS', href: '#projects' },
+  { label: 'ABOUT', href: '#about' },
+  { label: 'SKILLS', href: '#skills' },
+  { label: 'SERVICES', href: '#services' },
+  { label: 'CERTS', href: '#certifications' },
+  { label: 'CONTACT', href: '#contact' },
 ];
 
+const navColors = ['#38BDF8', '#A7F3D0', '#A855F7'];
+
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const navigationTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const sections = navItems.map(({ href }) => document.getElementById(href.slice(1)));
+
+    const update = () => {
+      setScrolled(window.scrollY > 24);
+      if (navigationTimer.current !== null) return;
+
+      const midpoint = window.innerHeight / 2;
+      let next = -1;
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= midpoint) next = index;
+      });
+      const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveIndex(pageBottom ? sections.length - 1 : next);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      if (navigationTimer.current !== null) window.clearTimeout(navigationTimer.current);
+    };
+  }, []);
+
+  const handleNavChange = (index: number) => {
+    setActiveIndex(index);
+    if (navigationTimer.current !== null) window.clearTimeout(navigationTimer.current);
+    navigationTimer.current = window.setTimeout(() => {
+      navigationTimer.current = null;
+    }, 850);
+  };
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#070916]/75 backdrop-blur-xl">
-      <nav aria-label="Main navigation" className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-10">
-        <a href="#hero" className="font-semibold tracking-tight text-white hover:text-cyan-200">Kadheer<span className="hidden sm:inline"> Vel Raj</span></a>
-        <ul className="flex items-center gap-4 text-sm text-slate-300 sm:gap-7">
-          {navItems.map(({ label, href, desktopOnly }) => (
-            <li key={href} className={desktopOnly ? 'hidden sm:block' : undefined}>
-              <a href={href} className="inline-flex min-h-11 items-center hover:text-cyan-200">{label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <header className={`portfolio-nav fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${scrolled ? 'border-white/10 bg-[#070916]/80 backdrop-blur-xl' : 'border-transparent bg-[#070916]/35'}`}>
+      <div className="mx-auto flex min-h-16 max-w-[90rem] items-center justify-center gap-4 px-2 sm:px-6 lg:justify-between lg:px-10">
+        <a href="#hero" aria-label="Kadheer Vel Raj N, back to top" className="hidden shrink-0 items-center gap-2.5 rounded-full text-sm font-semibold tracking-wide text-white hover:text-cyan-200 lg:inline-flex">
+          <img src="./images/kadheer-3d.webp" alt="" width={36} height={36} className="rounded-full border border-white/20 bg-slate-900 object-cover" />
+          KADHEER VEL RAJ N
+        </a>
+        <GooeyNav
+          items={navItems}
+          activeIndex={activeIndex}
+          onChange={handleNavChange}
+          colors={navColors}
+          className="portfolio-gooey-nav"
+        />
+      </div>
     </header>
   );
 }

@@ -72,14 +72,6 @@ html, body {
 }
 
 
-/* Compact GooeyNav on small screens: keep all 5 labels on one row */
-.gooey-mobile nav {
-  --gn-font: 10px !important;
-  --gn-x: 7px !important;
-  --gn-y: 6px !important;
-  --gn-gap: 1px !important;
-}
-
 /* Hide the scrollbar on the domain slider's timeline scroller */
 .no-scrollbar {
   scrollbar-width: none;
@@ -166,5 +158,23 @@ html, body {
   [data-stack-item] {
     position: relative;
     top: auto !important;
+  }
+}
+
+.portfolio-nav {
+  animation: nav-arrival 520ms ease-out both;
+}
+
+@keyframes nav-arrival {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 639px) {
+  .portfolio-gooey-nav {
+    --gn-font: clamp(9px, 2.75vw, 12px) !important;
+    --gn-x: clamp(4px, calc(5vw - 12px), 12px) !important;
+    --gn-y: 12px !important;
+    --gn-gap: 1px !important;
   }
 }

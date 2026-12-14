@@ -9,12 +9,12 @@ interface HeroSectionProps {
 
 export function HeroSection({ auroraPaused, onToggleAurora, showAuroraControl }: HeroSectionProps) {
   return (
-    <section id="hero" aria-labelledby="hero-title" className="hero-scene relative mx-auto grid min-h-[min(54rem,100svh)] max-w-[90rem] grid-rows-[1fr_auto] px-5 pb-7 pt-24 sm:px-10 sm:pt-28">
+    <section id="hero" aria-labelledby="hero-title" className="hero-scene relative mx-auto grid min-h-[100svh] max-w-[90rem] grid-rows-[1fr_auto] px-5 pb-7 pt-24 sm:px-10 sm:pt-28">
       <div className="relative isolate grid min-h-0 place-items-center">
         <h1 id="hero-title" className="hero-name absolute inset-x-0 top-[10%] text-center font-semibold uppercase leading-[0.82] tracking-[-0.048em] text-white">
           Kadheer<span className="sr-only"> Vel Raj N</span>
         </h1>
-        <div className="relative mt-[clamp(2rem,4vw,4rem)] aspect-square w-full max-w-[26rem] sm:max-w-[min(29rem,53svh)]">
+        <div className="relative mt-[clamp(2rem,4vw,4rem)] aspect-square w-full max-w-[26rem] sm:max-w-[min(34rem,54svh)]">
           <div aria-hidden="true" className="hero-orbit pointer-events-none absolute inset-[10%] rounded-full border border-cyan-100/25" />
           <div aria-hidden="true" className="hero-orbit hero-orbit-offset pointer-events-none absolute inset-[15%] rounded-full border border-indigo-200/20" />
           <TiltedCard

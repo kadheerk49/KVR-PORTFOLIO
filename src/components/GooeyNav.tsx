@@ -337,7 +337,7 @@ const GooeyNav = ({
   style
 }: GooeyNavProps) => {
   const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
-  const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
+  const current = Math.min(Math.max(-1, activeIndex ?? innerIndex), items.length - 1);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -380,7 +380,7 @@ const GooeyNav = ({
     if (!stage || !canvas || !list || !overlay || !fallback) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+    const gl = reduced ? null : canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     const pipeline = gl ? build(gl) : null;
     fallback.style.display = pipeline ? 'none' : 'block';
     canvas.style.display = pipeline ? 'block' : 'none';
@@ -737,19 +737,19 @@ const GooeyNav = ({
       const host = pills.get(target);
       const resting =
         drops.length === 0 &&
-        pills.size === 1 &&
-        host &&
-        Math.abs(host.mass - host.scale) < 0.0008 &&
-        Math.abs(host.velocity) < 0.004;
+        (target < 0 || (pills.size === 1 && host &&
+          Math.abs(host.mass - host.scale) < 0.0008 && Math.abs(host.velocity) < 0.004));
       const hoverRect = rects[hover.index];
       const hovering =
         Math.abs(hoverGoal - hover.alpha) > 0.003 ||
         (hoverRect && Math.abs(hoverRect.x + hoverRect.w / 2 - hover.x) + Math.abs(hoverRect.w - hover.w) > 0.1);
       if (!resting || hovering) raf = requestAnimationFrame(frame);
       else {
-        host.mass = 1;
-        host.scale = 1;
-        host.velocity = 0;
+        if (host) {
+          host.mass = 1;
+          host.scale = 1;
+          host.velocity = 0;
+        }
         hover.alpha = hoverGoal;
         render();
       }
@@ -765,10 +765,12 @@ const GooeyNav = ({
       pills.clear();
       drops.length = 0;
       target = index;
-      const state = pill(index);
-      state.mass = 1;
-      state.scale = 1;
-      state.velocity = 0;
+      if (index >= 0) {
+        const state = pill(index);
+        state.mass = 1;
+        state.scale = 1;
+        state.velocity = 0;
+      }
       render();
     };
 
@@ -886,7 +888,7 @@ const GooeyNav = ({
       }
       const shared = {
         className: LINK,
-        'aria-current': index === current ? ('page' as const) : undefined,
+        'aria-current': index === current ? ('location' as const) : undefined,
         onClick: (event: MouseEvent) => {
           if (!item.href || item.href === '#') event.preventDefault();
           select(index);
@@ -914,6 +916,7 @@ const GooeyNav = ({
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`${ROOT}${frame ? ` ${FRAMED}` : ''} ${className}`.trim()}
       style={
         {

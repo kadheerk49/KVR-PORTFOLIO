@@ -5,6 +5,7 @@ import { PatentVault } from '../components/PatentVault';
 import { ProjectCarouselMobile } from '../components/ProjectCarouselMobile';
 import { ScrollStack, ScrollStackItem } from '../components/ScrollStack';
 import { portfolioData } from '../data/portfolio';
+import { ContactSection } from './Contact';
 
 const PdfViewerModal = lazy(() => import('../components/PdfViewerModal'));
 
@@ -54,16 +55,7 @@ export function ProjectsSection({ children }: { children: ReactNode }) {
           <CredentialFanDeck certifications={portfolioData.certifications} onOpenCert={setOpenCert} />
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="mt-24 border-t border-white/10 py-12">
-          <h2 id="contact-title" className="text-3xl font-semibold text-white sm:text-4xl">Contact</h2>
-          <p className="mt-3 max-w-prose text-slate-300">For project inquiries or questions about my work, email me or reach out on LinkedIn.</p>
-          <a href="mailto:kadheerk49@gmail.com" className="mt-4 inline-block py-2 text-cyan-200 underline underline-offset-4">kadheerk49@gmail.com</a>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-            {portfolioData.contacts.filter((contact) => contact.label !== 'Email').map((contact) => (
-              <li key={contact.label}><a href={contact.href} className="inline-block py-2 text-slate-300 underline underline-offset-4 hover:text-white">{contact.label}</a></li>
-            ))}
-          </ul>
-        </section>
+        <ContactSection />
 
         <footer className="border-t border-white/10 pt-6 text-sm text-slate-400">
           © {new Date().getFullYear()} Kadheer Vel Raj N

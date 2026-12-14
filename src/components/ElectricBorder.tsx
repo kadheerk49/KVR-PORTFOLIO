@@ -39,7 +39,6 @@ export const ElectricBorder: React.FC<ElectricBorderProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number | null>(null);
   const timeRef = useRef(0);
-  const lastFrameTimeRef = useRef(0);
 
   const random = useCallback((x: number): number => {
     return (Math.sin(x * 12.9898) * 43758.5453) % 1;
@@ -206,9 +205,18 @@ export const ElectricBorder: React.FC<ElectricBorderProps> = ({
 
     let { width, height } = updateSize();
     let lastDpr = Math.min(window.devicePixelRatio || 1, 2);
+    let lastFrameTime = 0;
+    let visible = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const stop = () => {
+      if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
+      animationRef.current = null;
+      lastFrameTime = 0;
+    };
 
     const drawElectricBorder = (currentTime: number) => {
-      if (!canvas || !ctx) return;
+      animationRef.current = null;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (dpr !== lastDpr) {
@@ -218,9 +226,10 @@ export const ElectricBorder: React.FC<ElectricBorderProps> = ({
         height = newSize.height;
       }
 
-      const deltaTime = (currentTime - lastFrameTimeRef.current) / 1000;
-      timeRef.current += deltaTime * speed;
-      lastFrameTimeRef.current = currentTime;
+      if (!reducedMotion.matches && lastFrameTime) {
+        timeRef.current += Math.min(0.06, (currentTime - lastFrameTime) / 1000) * speed;
+      }
+      lastFrameTime = currentTime;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -285,22 +294,40 @@ export const ElectricBorder: React.FC<ElectricBorderProps> = ({
       ctx.closePath();
       ctx.stroke();
 
-      animationRef.current = requestAnimationFrame(drawElectricBorder);
+      if (!reducedMotion.matches && speed !== 0) wake();
     };
+
+    const wake = () => {
+      if (visible && animationRef.current === null) {
+        animationRef.current = requestAnimationFrame(drawElectricBorder);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wake();
+      else stop();
+    });
+    visibilityObserver.observe(container);
+
+    const updateMotion = () => {
+      stop();
+      wake();
+    };
+    reducedMotion.addEventListener('change', updateMotion);
 
     const resizeObserver = new ResizeObserver(() => {
       const newSize = updateSize();
       width = newSize.width;
       height = newSize.height;
+      wake();
     });
     resizeObserver.observe(container);
 
-    animationRef.current = requestAnimationFrame(drawElectricBorder);
-
     return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
+      stop();
+      reducedMotion.removeEventListener('change', updateMotion);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
     };
   }, [color, speed, chaos, borderRadius, octavedNoise, getRoundedRectPoint]);
@@ -311,7 +338,7 @@ export const ElectricBorder: React.FC<ElectricBorderProps> = ({
       className={`relative overflow-visible isolate ${className ?? ''}`}
       style={{ '--electric-border-color': color, borderRadius, ...style } as CSSProperties}
     >
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[2]">
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[2]">
         <canvas ref={canvasRef} className="block" />
       </div>
       <div className="absolute inset-0 rounded-[inherit] pointer-events-none z-0">
