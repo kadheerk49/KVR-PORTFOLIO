@@ -98,3 +98,17 @@ html, body {
     scroll-behavior: auto !important;
   }
 }
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #a5f3fc;
+  outline-offset: 4px;
+}
+
+:where(section, div, main)[id] {
+  scroll-margin-top: 5rem;
+}
+
+.accent-gradient-text {
+  background: none;
+  color: #a5f3fc;
+}

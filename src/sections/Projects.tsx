@@ -1,276 +1,128 @@
-import { useEffect, useState, lazy, Suspense, type FormEvent } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { Linkedin, Mail, Send, User } from 'lucide-react';
-import { SiGithub, SiReddit, SiTelegram } from 'react-icons/si';
-import { FadeIn } from '../components/FadeIn';
-import SpecularButton from '../components/SpecularButton';
-import { ElectricBorder } from '../components/ElectricBorder';
-import { ScrollStack, ScrollStackItem } from '../components/ScrollStack';
-import { FeaturedProjectCard } from '../components/FeaturedProjectCard';
-import { ProjectCarouselMobile } from '../components/ProjectCarouselMobile';
-import { CredentialFanDeck } from '../components/CredentialFanDeck';
-import { PatentVault } from '../components/PatentVault';
+import { useState, lazy, Suspense, type ReactNode } from 'react';
 import { portfolioData } from '../data/portfolio';
+
 const PdfViewerModal = lazy(() => import('../components/PdfViewerModal'));
 
-export function ProjectsSection() {
+const caseStudies = [
+  {
+    project: portfolioData.projects[1],
+    heading: 'How should a questionable claim be reviewed?',
+    summary: 'The engine combines a text classifier, speaker history, and fact-check matches to recommend whether a claim should be published, flagged, reviewed, or blocked.',
+    steps: ['Analyze a claim with the text classifier', 'Check fact-check matches and other evidence', 'Return a credibility score and recommendation'],
+    note: 'The project compares a BERT classifier with TF-IDF and random forest baselines on the LIAR dataset.',
+  },
+  {
+    project: portfolioData.projects[0],
+    heading: 'Who should handle an incoming business request?',
+    summary: 'A planner breaks a scored request into tasks and routes them to specialist agents. High-priority or negative-sentiment requests can go through human review.',
+    steps: ['Score urgency, client tier, revenue impact, and sentiment', 'Plan tasks and route them to specialists', 'Run through n8n or queue locally when offline'],
+    note: 'This is an ongoing project. The workflow describes the system design.',
+  },
+];
+
+export function ProjectsSection({ children }: { children: ReactNode }) {
   const [openPatent, setOpenPatent] = useState<number | null>(null);
   const [openCert, setOpenCert] = useState<number | null>(null);
 
-  // Escape closes the patent viewer; lock page scroll while open
-  useEffect(() => {
-    if (openPatent === null && openCert === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenPatent(null);
-        setOpenCert(null);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [openPatent, openCert]);
-
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="max-w-6xl mx-auto">
-        <FadeIn delay={0.2} duration={0.8} y={40}>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-light text-white mb-4 text-center tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-            Featured Projects
-          </h2>
-          <p className="text-center text-sm sm:text-base text-slate-300 mb-16 tracking-wide max-w-2xl mx-auto">
-            Production systems engineered across multi-agent orchestration, NLP verification, CUDA kernels, and mobile AR.
-          </p>
-        </FadeIn>
-
-        {/* Mobile View: Horizontal Snap Carousel preserving vertical scroll */}
-        <div className="block md:hidden">
-          <ProjectCarouselMobile projects={portfolioData.projects} />
-        </div>
-
-        {/* Desktop View: Sticky Scroll Stack with Opaque Architectural Project Sheets */}
-        <div className="hidden md:block">
-          <ScrollStack>
-            {portfolioData.projects.map((project) => (
-              <ScrollStackItem key={project.number}>
-                <FeaturedProjectCard project={project} />
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
-        </div>
-
-        {/* Patents */}
-        <FadeIn delay={0.3} duration={0.8} y={40}>
-          <div className="mt-28">
-            <div className="flex flex-col items-center justify-center text-center mb-12">
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                Patents <span className="accent-gradient-text font-medium">Filed</span>
-              </h3>
-              <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Published Indian patent applications filed with Vellore Institute of Technology.
-              </p>
-            </div>
-
-            <PatentVault
-              patents={portfolioData.patents}
-              onOpenPatent={(index) => setOpenPatent(index)}
-            />
-          </div>
-        </FadeIn>
-
-        {/* Certifications */}
-        <FadeIn delay={0.3} duration={0.8} y={40}>
-          <div id="certifications" className="mt-28 scroll-mt-24">
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white text-center tracking-tight mb-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-              Professional <span className="accent-gradient-text font-medium">Credentials</span>
-            </h3>
-            <p className="text-center text-sm sm:text-base text-slate-400 mb-14 tracking-wide max-w-xl mx-auto">
-              Interactive 3D verified access passes: hover or click cards to inspect official accreditations.
-            </p>
-
-            <CredentialFanDeck
-              certifications={portfolioData.certifications}
-              onOpenCert={(index) => setOpenCert(index)}
-            />
-          </div>
-        </FadeIn>
-
-        {/* Contact section at the end wrapped with ElectricBorder */}
-        <div id="contact" className="mt-28">
-          <FadeIn delay={0.4} duration={0.8} y={40}>
-            <ElectricBorder color="#38BDF8" speed={1.2} chaos={0.14} borderRadius={24} className="max-w-5xl mx-auto">
-              <div className="bg-slate-950/90 backdrop-blur-2xl rounded-[24px] p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white mb-3 tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-                  Get in Touch
-                </h3>
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                  Have an idea, a project, or an automation to build? I&apos;m always open to meaningful conversations and new possibilities.
-                </p>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 mt-10">
-                  {/* Message form — composes an email to Kadheer */}
-                  <form
-                    onSubmit={(e: FormEvent<HTMLFormElement>) => {
-                      e.preventDefault();
-                      const data = new FormData(e.currentTarget);
-                      const name = String(data.get('name') || '');
-                      const email = String(data.get('email') || '');
-                      const message = String(data.get('message') || '');
-                      const subject = encodeURIComponent(`Portfolio inquiry from ${name || 'a visitor'}`);
-                      const body = encodeURIComponent(`${message}\n\n— ${name}${email ? ` (${email})` : ''}`);
-                      window.location.href = `mailto:kadheerk49@gmail.com?subject=${subject}&body=${body}`;
-                    }}
-                    className="space-y-5"
-                  >
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-bold tracking-[0.15em] uppercase text-slate-300 mb-2">
-                        Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        required
-                        placeholder="Your Name"
-                        className="w-full rounded-xl bg-slate-900/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors duration-300 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-email" className="block text-xs font-bold tracking-[0.15em] uppercase text-slate-300 mb-2">
-                        Email
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        required
-                        placeholder="your.email@example.com"
-                        className="w-full rounded-xl bg-slate-900/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors duration-300 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-message" className="block text-xs font-bold tracking-[0.15em] uppercase text-slate-300 mb-2">
-                        Message
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        required
-                        rows={5}
-                        placeholder="Tell me what you're thinking..."
-                        className="w-full resize-none rounded-xl bg-slate-900/70 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors duration-300 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/20"
-                      />
-                    </div>
-                    <div>
-                      <SpecularButton
-                        type="submit"
-                        size="md"
-                        radius={24}
-                        tint="#ffffff"
-                        tintOpacity={0.08}
-                        blur={12}
-                        textColor="#f8fafc"
-                        lineColor="#38BDF8"
-                        baseColor="#1e293b"
-                        intensity={1.3}
-                        shineSize={18}
-                        shineFade={40}
-                        thickness={1.5}
-                        speed={0.35}
-                        autoAnimate={true}
-                      >
-                        SEND MESSAGE
-                      </SpecularButton>
-                      <p className="mt-3 text-[11px] text-slate-500">
-                        Opens your email app with the message pre-filled — nothing is stored on the site.
-                      </p>
-                    </div>
-                  </form>
-
-                  {/* Contact details + social profiles */}
-                  <div className="space-y-8">
-                    <div>
-                      <h4 className="text-lg font-medium text-white mb-4 tracking-wide">Contact Details</h4>
-                      <div className="space-y-3">
-                        <a href="mailto:kadheerk49@gmail.com" className="flex items-center gap-4 group">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900/80 border border-white/15 text-sky-300 group-hover:border-sky-400/50 group-hover:text-sky-200 transition-all duration-300">
-                            <Mail size={18} />
-                          </span>
-                          <span className="text-sm sm:text-base text-slate-200 group-hover:text-white transition-colors duration-300">
-                            kadheerk49@gmail.com
-                          </span>
-                        </a>
-                        <a
-                          href={portfolioData.contacts.find((c) => c.label === 'LinkedIn')?.href || 'https://www.linkedin.com/in/kadheer-vel-raj-3419b2381/'}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center gap-4 group"
-                        >
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900/80 border border-white/15 text-sky-300 group-hover:border-sky-400/50 group-hover:text-sky-200 transition-all duration-300">
-                            <Linkedin size={18} />
-                          </span>
-                          <span className="text-sm sm:text-base text-slate-200 group-hover:text-white transition-colors duration-300">
-                            LinkedIn — Kadheer Vel Raj N
-                          </span>
-                        </a>
-                        <a href="https://t.me/skull_420" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900/80 border border-white/15 text-sky-300 group-hover:border-sky-400/50 group-hover:text-sky-200 transition-all duration-300">
-                            <Send size={18} />
-                          </span>
-                          <span className="text-sm sm:text-base text-slate-200 group-hover:text-white transition-colors duration-300">
-                            Telegram — @skull_420
-                          </span>
-                        </a>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="text-lg font-medium text-white mb-4 tracking-wide">Social Profiles</h4>
-                      <div className="flex flex-wrap gap-3">
-                        {portfolioData.contacts.map((contact) => {
-                          const Icon =
-                            contact.label === 'LinkedIn' ? Linkedin
-                            : contact.label === 'GitHub' ? SiGithub
-                            : contact.label === 'Reddit' ? SiReddit
-                            : contact.label === 'Telegram' ? SiTelegram
-                            : contact.label === 'Email' ? Mail
-                            : User;
-                          return (
-                            <a
-                              key={contact.label}
-                              href={contact.href}
-                              target={contact.href.startsWith('http') ? '_blank' : undefined}
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/80 border border-white/15 text-sm font-medium text-slate-200 transition-all duration-300 hover:border-sky-400/50 hover:text-white hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(56,189,248,0.18)]"
-                            >
-                              <Icon size={16} className="text-sky-300" />
-                              {contact.label}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
+    <>
+      <section id="projects" aria-labelledby="work-title" className="border-y border-white/10 bg-[#141a1d]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-10 md:py-24">
+          <h2 id="work-title" className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Selected work</h2>
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {caseStudies.map(({ project, heading, summary, steps, note }) => (
+              <article key={project.number} className="grid gap-7 py-9 md:grid-cols-[1.15fr_1fr] md:gap-12 md:py-12">
+                <div>
+                  <p className="text-sm font-medium text-cyan-200">{project.title}</p>
+                  <h3 className="mt-2 max-w-xl text-balance text-2xl font-semibold leading-tight text-white sm:text-3xl">{heading}</h3>
+                  <p className="mt-4 max-w-prose leading-relaxed text-slate-300">{summary}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{note}</p>
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    {project.links.map((link) => (
+                      <a key={link.href} href={link.href} className="py-2 font-medium text-cyan-200 underline underline-offset-4 hover:text-white">{link.label}</a>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </ElectricBorder>
-          </FadeIn>
+                <figure className="self-start rounded-lg border border-white/10 bg-[#101416] p-5 sm:p-6">
+                  <figcaption className="mb-3 text-sm font-medium text-slate-300">How it works</figcaption>
+                  <ol className="list-decimal space-y-3 pl-5 text-sm leading-relaxed text-white marker:font-medium marker:text-cyan-200">
+                    {steps.map((step) => <li key={step} className="pl-2">{step}</li>)}
+                  </ol>
+                </figure>
+              </article>
+            ))}
+          </div>
+          <h3 className="mt-10 text-xl font-semibold text-white">More projects</h3>
+          <ul className="mt-3 divide-y divide-white/10">
+            {portfolioData.projects.slice(2).map((project) => (
+              <li key={project.number} className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+                <h4 className="font-medium text-white">{project.title}</h4>
+                <div>
+                  <p className="text-sm leading-relaxed text-slate-300">{project.description}</p>
+                  <div className="mt-2 flex flex-wrap gap-x-5">
+                    {project.links.map((link) => (
+                      <a key={link.href} href={link.href} className="py-2 text-sm text-cyan-200 underline underline-offset-4 hover:text-white">{link.label}</a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        {/* Footer Copyright */}
-        <footer className="mt-20 pt-8 border-t border-white/10 text-center pb-8">
-          <p className="text-sm sm:text-base font-semibold text-slate-300 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-            © 2026 <span className="text-sky-400 font-bold">KADHEER VEL RAJ N</span> — All rights reserved.
-          </p>
+      {children}
+
+      <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-10">
+        <section aria-labelledby="patents-title" className="mt-12">
+          <h2 id="patents-title" className="text-3xl font-semibold text-white">Patent applications</h2>
+          <p className="mt-3 text-slate-300">Published Indian patent applications filed with Vellore Institute of Technology.</p>
+          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {portfolioData.patents.map((patent, index) => (
+              <li key={patent.number} className="py-5">
+                <h3 className="font-medium text-white">{patent.title}</h3>
+                <p className="mt-1 text-sm text-slate-400">{patent.publicationNo} · {patent.role}</p>
+                <p className="mt-3 max-w-prose text-sm leading-relaxed text-slate-300">{patent.summary}</p>
+                <button type="button" onClick={() => setOpenPatent(index)} className="mt-2 py-2 text-sm text-cyan-200 underline underline-offset-4 hover:text-white">View patent PDF</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="certifications" aria-labelledby="credentials-title" className="mt-16">
+          <h2 id="credentials-title" className="text-3xl font-semibold text-white">Credentials</h2>
+          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {portfolioData.certifications.map((certificate, index) => (
+              <li key={certificate.title} className="py-5">
+                <h3 className="font-medium text-white">{certificate.title}</h3>
+                <p className="mt-1 text-sm text-slate-400">{certificate.issuer} · {certificate.period}</p>
+                <div className="mt-2 flex flex-wrap gap-x-5 text-sm text-cyan-200">
+                  <button type="button" onClick={() => setOpenCert(index)} className="py-2 underline underline-offset-4 hover:text-white">View certificate</button>
+                  {certificate.verifyUrl && <a href={certificate.verifyUrl} className="py-2 underline underline-offset-4 hover:text-white">Verify with issuer</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title" className="mt-24 border-t border-white/10 py-12">
+          <h2 id="contact-title" className="text-3xl font-semibold text-white sm:text-4xl">Contact</h2>
+          <p className="mt-3 max-w-prose text-slate-300">For project inquiries or questions about my work, email me or reach out on LinkedIn.</p>
+          <a href="mailto:kadheerk49@gmail.com" className="mt-4 inline-block py-2 text-cyan-200 underline underline-offset-4">kadheerk49@gmail.com</a>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {portfolioData.contacts.filter((contact) => contact.label !== 'Email').map((contact) => (
+              <li key={contact.label}><a href={contact.href} className="inline-block py-2 text-slate-300 underline underline-offset-4 hover:text-white">{contact.label}</a></li>
+            ))}
+          </ul>
+        </section>
+
+        <footer className="border-t border-white/10 pt-6 text-sm text-slate-400">
+          © {new Date().getFullYear()} Kadheer Vel Raj N
         </footer>
       </div>
 
       {/* Lazy-Loaded Document Viewers */}
-      <Suspense fallback={null}>
-        <AnimatePresence>
+      <Suspense fallback={<p role="status" className="fixed bottom-6 right-6 z-[70] rounded bg-slate-900 p-4 text-white">Loading document viewer…</p>}>
           {openPatent !== null && portfolioData.patents[openPatent] && (
             <PdfViewerModal
               key="patent-modal"
@@ -279,7 +131,6 @@ export function ProjectsSection() {
               title={portfolioData.patents[openPatent].title}
               subtitle={`Indian Patent Application · ${portfolioData.patents[openPatent].publicationNo}`}
               pdfUrl={portfolioData.patents[openPatent].pdf}
-              accentColorClass="border-amber-400/30 text-amber-300"
             />
           )}
           {openCert !== null && portfolioData.certifications[openCert] && (
@@ -292,11 +143,9 @@ export function ProjectsSection() {
               pdfUrl={portfolioData.certifications[openCert].pdf}
               verifyUrl={portfolioData.certifications[openCert].verifyUrl}
               verifyLabel="Verify Badge"
-              accentColorClass="border-emerald-400/30 text-emerald-300"
             />
           )}
-        </AnimatePresence>
       </Suspense>
-    </section>
+    </>
   );
 }

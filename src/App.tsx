@@ -1,45 +1,29 @@
-import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/Hero';
 import { AboutSection } from './sections/About';
 import { ServicesSection } from './sections/Services';
 import { SkillsSection } from './sections/Skills';
 import { ProjectsSection } from './sections/Projects';
-import { MotionConfig } from 'framer-motion';
-import { Aurora } from './components/Aurora';
 import './index.css';
 
 function App() {
-  useEffect(() => {
-    // Disable browser auto-scroll to section hash on page refresh
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    // Ensure fresh page loads at top
-    if (!window.location.hash || window.location.hash === '#hero') {
-      window.scrollTo(0, 0);
-    }
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
-    <div className="main-wrapper min-h-screen relative bg-[#0C0C0C] text-[#E2EDF8]">
-      {/* Floating Liquid Glass Header */}
-      <Navbar />
-
-      {/* Global fixed Aurora background */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <Aurora colorStops={['#5227FF', '#00d4ff', '#7cff67']} amplitude={1.2} blend={0.6} />
+      <div className="main-wrapper min-h-screen bg-[#101416] text-slate-100">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-cyan-200 focus:p-3 focus:text-slate-950">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main-content" tabIndex={-1}>
+          <HeroSection />
+          <ProjectsSection>
+            <AboutSection />
+            <SkillsSection />
+            <ServicesSection />
+          </ProjectsSection>
+        </main>
       </div>
-
-      <main className="relative z-10">
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ServicesSection />
-        <ProjectsSection />
-      </main>
-    </div>
     </MotionConfig>
   );
 }
