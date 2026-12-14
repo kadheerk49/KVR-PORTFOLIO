@@ -8,35 +8,21 @@
     <link rel="apple-touch-icon" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>portfolio</title>
-    <script>
-      // Cache-bust: when a new version deploys, force one fresh (cache-bypassing)
-      // reload so browsers with aggressive caching (e.g. Brave mobile) can never
-      // keep serving an outdated build.
-      (function () {
-        var V = 'v32';
-        try {
-          var key = 'site-ver';
-          var pathname = location.pathname;
-          if (!pathname.endsWith('/') && !pathname.split('/').pop().includes('.')) {
-            pathname += '/';
-          }
-          var target = pathname + '?v=' + V + location.hash;
-          if (sessionStorage.getItem(key) !== V && location.search.indexOf('v=' + V) === -1) {
-            sessionStorage.setItem(key, V);
-            location.replace(target);
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <script type="module" crossorigin src="./assets/index-C5V-qe2O.js"></script>
+    <title>Kadheer Vel Raj N | Data Science and Workflow Automation</title>
+    <meta name="description" content="Selected work by Kadheer Vel Raj N in data science, NLP, and workflow automation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kadheer Vel Raj N | Selected Work" />
+    <meta property="og:description" content="Projects in data science, NLP, and workflow automation." />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://kadheerk49.github.io/KVR-PORTFOLIO/" />
+    <meta property="og:image" content="https://kadheerk49.github.io/KVR-PORTFOLIO/images/kadheer-portrait.webp" />
+    <meta property="og:image:alt" content="Portrait of Kadheer Vel Raj" />
+    <script type="module" crossorigin src="./assets/index-DVDvAP-p.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B0Z9INg1.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-icons-BDqOUh8I.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-55e4aRFD.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-react-CvzVV65u.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-motion-B9-MdZFr.js">
-    <link rel="modulepreload" crossorigin href="./assets/vendor-ogl-Dr5y3ov9.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CQxoODs2.css">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-motion-CAu1E5X-.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-BQmZy3lW.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-6YY2reMZ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-iZWYABJM.css">
   </head>
   <body>
     <div id="root"></div>
