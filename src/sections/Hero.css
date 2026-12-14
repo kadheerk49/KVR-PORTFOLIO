@@ -226,24 +226,6 @@
   transform: translate(0.12rem, -0.12rem);
 }
 
-.hero-aurora-control {
-  position: absolute;
-  right: var(--hero-gutter);
-  bottom: 1.05rem;
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.45rem;
-  padding-inline: 0.35rem;
-  color: #b5c8d9;
-  font-size: 0.78rem;
-  transition: color 180ms ease;
-}
-
-.hero-aurora-control:hover {
-  color: #ebfffd;
-}
-
 @media (min-width: 48rem) {
   .hero-scene {
     padding-block: clamp(6rem, 12vh, 8.5rem) clamp(5rem, 8vh, 7rem);

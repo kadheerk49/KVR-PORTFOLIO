@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { Aurora } from './components/Aurora';
 import { Navbar } from './components/Navbar';
@@ -13,13 +12,12 @@ const auroraColors = ['#6366f1', '#18c7db', '#54e0af'];
 
 function App() {
   const reduceMotion = useReducedMotion();
-  const [auroraPaused, setAuroraPaused] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="main-wrapper min-h-screen bg-[#050711] text-slate-100">
         <div aria-hidden="true" className="aurora-field pointer-events-none fixed inset-0">
-          {!reduceMotion && !auroraPaused && (
+          {!reduceMotion && (
             <Aurora colorStops={auroraColors} amplitude={1.35} blend={0.58} speed={0.7} />
           )}
         </div>
@@ -28,11 +26,7 @@ function App() {
         </a>
         <Navbar />
         <main id="main-content" tabIndex={-1} className="relative">
-          <HeroSection
-            auroraPaused={auroraPaused}
-            onToggleAurora={() => setAuroraPaused((paused) => !paused)}
-            showAuroraControl={!reduceMotion}
-          />
+          <HeroSection />
           <ProjectsSection>
             <AboutSection />
             <SkillsSection />

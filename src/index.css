@@ -105,7 +105,7 @@ html, body {
   color: #a5f3fc;
 }
 
-/* Keep the same atmosphere when WebGL is unavailable or motion is paused. */
+/* Keep the same atmosphere without WebGL or with reduced motion. */
 .aurora-field {
   background:
     radial-gradient(ellipse at 18% 0%, #37307b 0%, transparent 52%),

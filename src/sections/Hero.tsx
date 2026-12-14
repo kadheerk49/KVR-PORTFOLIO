@@ -1,14 +1,8 @@
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import TiltedCard, { TiltedCardLayer } from '../components/TiltedCard';
 import './Hero.css';
 
-interface HeroSectionProps {
-  auroraPaused: boolean;
-  onToggleAurora: () => void;
-  showAuroraControl: boolean;
-}
-
-export function HeroSection({ auroraPaused, onToggleAurora, showAuroraControl }: HeroSectionProps) {
+export function HeroSection() {
   return (
     <section id="hero" aria-labelledby="hero-title" className="hero-scene">
       <div className="hero-layout">
@@ -69,12 +63,6 @@ export function HeroSection({ auroraPaused, onToggleAurora, showAuroraControl }:
         </div>
       </div>
 
-      {showAuroraControl && (
-        <button type="button" onClick={onToggleAurora} className="hero-aurora-control">
-          {auroraPaused ? <Play aria-hidden="true" size={13} /> : <Pause aria-hidden="true" size={13} />}
-          {auroraPaused ? 'Play aurora' : 'Pause aurora'}
-        </button>
-      )}
     </section>
   );
 }

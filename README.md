@@ -25,7 +25,7 @@
 
 ## 🎨 Design System
 
-- **WebGL** — the Aurora shader runs through `ogl`. The background keeps its colors with a static treatment when motion is paused, reduced motion is enabled, or WebGL is unavailable.
+- **WebGL** — the Aurora shader runs through `ogl`. The background keeps its colors with a static treatment when reduced motion is enabled or WebGL is unavailable.
 - **Depth** — layered 3D portrait, scroll-driven perspective, glass navigation, and pointer-reactive cards.
 
 ## 🛠️ Tech Stack
