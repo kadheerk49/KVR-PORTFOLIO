@@ -296,7 +296,6 @@ export const portfolioData: PortfolioData = {
       ],
       stack: ['CUDA', 'C++', 'Python', 'pandas', 'TradingView'],
       links: [
-        { label: 'View on GitHub', href: 'https://github.com/Prasath-27706/Kernel-Fusion-in-GPU', external: true },
         { label: 'Discuss Project', href: '#contact' },
       ],
     },
