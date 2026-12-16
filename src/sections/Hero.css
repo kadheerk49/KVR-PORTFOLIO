@@ -311,39 +311,51 @@
 
 @media (min-width: 48rem) {
   .hero-scene {
-    padding-block: clamp(5.25rem, 9vh, 7.25rem) clamp(6rem, 11vh, 7.75rem);
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: clamp(4.75rem, 9vh, 7.25rem) clamp(1.25rem, 2.8vh, 2rem);
   }
 
   .hero-footer {
-    position: absolute;
-    inset: auto var(--hero-gutter) clamp(1.25rem, 2.8vh, 2rem);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(1.5rem, 3vw, 3.5rem);
+    gap: clamp(0.75rem, 2vw, 2.5rem);
     margin-top: 0;
-    padding-top: 1.15rem;
+    padding-top: 0.95rem;
   }
 
   .hero-meta-grid {
     display: flex;
-    width: 100%;
+    width: auto;
     flex: 1;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: flex-start;
     justify-content: space-between;
-    max-width: 56rem;
-    gap: 1rem 1.75rem;
+    max-width: 54rem;
+    gap: clamp(0.6rem, 1.5vw, 1.75rem);
+  }
+
+  .hero-meta-label {
+    font-size: clamp(0.54rem, 0.72vw, 0.625rem);
   }
 
   .hero-meta-value {
-    margin-top: 0.28rem;
-    font-size: 0.875rem;
+    margin-top: 0.22rem;
+    font-size: clamp(0.7rem, 1.02vw, 0.875rem);
+    white-space: nowrap;
   }
 
   .hero-social-strip {
-    gap: 1.15rem;
+    gap: clamp(0.3rem, 0.85vw, 1rem);
     margin-top: 0;
+  }
+
+  .hero-social-icon {
+    min-width: clamp(1.55rem, 2.2vw, 2.15rem);
+    min-height: clamp(1.55rem, 2.2vw, 2.15rem);
   }
 
   .hero-layout {
@@ -388,6 +400,29 @@
   .hero-project-link {
     gap: 1rem;
     padding-left: 1.2rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 32rem) {
+  .hero-scene {
+    padding-top: 4.1rem;
+    gap: 0.75rem;
+  }
+
+  .hero-layout {
+    row-gap: 0.75rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3.1rem, 11vh, 4.75rem);
+  }
+
+  .hero-stage {
+    width: min(100%, 24rem, 56svh);
+  }
+
+  .hero-actions {
+    margin-top: 0.9rem;
   }
 }
 
