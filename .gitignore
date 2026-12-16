@@ -26,6 +26,9 @@ dist-ssr
 # Raw source photos (processed copies live in public/images/)
 photo_2026-10-25_*.jpg
 
+# Source clips for the hero portrait
+/animation_*.mp4
+
 # Playwright MCP test artifacts
 .playwright-mcp/
 

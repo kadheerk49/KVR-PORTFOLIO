@@ -113,11 +113,6 @@ html, body {
     #050711;
 }
 
-.aurora-field canvas {
-  opacity: 0.75;
-  mask-image: linear-gradient(#000 0%, #000 24%, transparent 96%);
-}
-
 .hero-action {
   transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }

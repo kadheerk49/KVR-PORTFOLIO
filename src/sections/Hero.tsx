@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import TiltedCard, { TiltedCardLayer } from '../components/TiltedCard';
+import { HeroPortrait } from './hero/HeroPortrait';
 import './Hero.css';
 
 export function HeroSection() {
@@ -14,35 +14,7 @@ export function HeroSection() {
           <div aria-hidden="true" className="hero-halo" />
           <div aria-hidden="true" className="hero-orbit hero-orbit-near" />
           <div aria-hidden="true" className="hero-orbit hero-orbit-far" />
-          <TiltedCard
-            className="hero-portrait"
-            containerHeight="100%"
-            imageHeight="100%"
-            imageWidth="100%"
-            rotateAmplitude={10}
-            scaleOnHover={1.025}
-            perspective={1050}
-            radius={0}
-            parallax={1.2}
-            shadow={0}
-            glare={0}
-            showTooltip={false}
-            trackWindow
-            floating
-            gyroscope={false}
-          >
-            <TiltedCardLayer depth={28} className="flex items-end justify-center">
-              <img
-                src="./images/kadheer-3d.webp"
-                alt="3D portrait of Kadheer Vel Raj"
-                width={840}
-                height={840}
-                fetchPriority="high"
-                draggable={false}
-                className="hero-portrait-image h-full w-full object-contain"
-              />
-            </TiltedCardLayer>
-          </TiltedCard>
+          <HeroPortrait />
         </div>
 
         <div className="hero-details">

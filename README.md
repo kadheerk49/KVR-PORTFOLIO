@@ -16,7 +16,7 @@
 
 | Section | What's inside |
 |---------|---------------|
-| Hero | WebGL aurora and a layered 3D portrait that follows the pointer |
+| Hero | WebGL aurora and an illustrated portrait that turns toward the pointer |
 | Projects | Scroll-driven stack on desktop and a swipeable carousel on smaller screens |
 | Skills | Domain explorer with keyboard controls and a card that tilts |
 | Patents | Flip cards with patent details and official PDFs |
@@ -26,7 +26,7 @@
 ## 🎨 Design System
 
 - **WebGL** — the Aurora shader runs through `ogl`. The background keeps its colors with a static treatment when reduced motion is enabled or WebGL is unavailable.
-- **Depth** — layered 3D portrait, scroll-driven perspective, glass navigation, and pointer-reactive cards.
+- **Depth** — recorded portrait poses, scroll-driven perspective, glass navigation, and pointer-reactive cards.
 
 ## 🛠️ Tech Stack
 
@@ -34,7 +34,7 @@
 - **Styling** — Tailwind CSS with a custom dark design system
 - **Graphics & Motion** — WebGL (`ogl`), Framer Motion, and CSS 3D transforms
 - **Icons** — Lucide + Simple Icons (`react-icons`)
-- **Testing** — Vitest (shader-math regression tests)
+- **Testing** — Vitest for portrait transitions and animation helpers
 - **CI/CD** — GitHub Actions → GitHub Pages on every push to `main`
 
 ## 📂 Project Structure
@@ -43,16 +43,18 @@
 src/
 ├── components/     # Aurora, TiltedCard, project stack, patent and credential decks
 ├── sections/       # Hero, About, Skills, Services, Projects
+│   └── hero/       # Portrait rendering, cursor tracking, and regression test
 ├── data/           # portfolio.ts — all content lives here (edit-friendly)
 └── utils/          # shader math helpers + tests
-public/images/      # processed portraits & project artwork
+public/images/hero/ # Portrait fallback and the WebP frames used by the site
 ```
 
 ## 🚀 Getting Started
 
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
 npm run dev        # local dev server
+npm test           # regression tests
 npm run build      # production build (tsc + vite)
 npm run preview    # preview the production build
 ```

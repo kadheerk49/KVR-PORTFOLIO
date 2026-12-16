@@ -103,7 +103,8 @@ void main() {
 
   vec3 auroraColor = intensity * rampColor;
 
-  fragColor = vec4(auroraColor * auroraAlpha, auroraAlpha);
+  float fade = 0.75 * clamp((uv.y - 0.04) / 0.72, 0.0, 1.0);
+  fragColor = vec4(auroraColor * auroraAlpha, auroraAlpha) * fade;
 }
 `;
 
@@ -172,9 +173,15 @@ export function Aurora(props: AuroraProps) {
           if (!ctn) return;
           const width = ctn.offsetWidth || window.innerWidth;
           const height = ctn.offsetHeight || window.innerHeight;
-          renderer.setSize(width, height);
+          // The aurora is a soft gradient. Save fill rate for the moving portrait.
+          const scale = Math.min(1, 384 / Math.max(width, height));
+          const pixelsWide = Math.max(1, Math.round(width * scale));
+          const pixelsHigh = Math.max(1, Math.round(height * scale));
+          renderer.setSize(pixelsWide, pixelsHigh);
+          gl.canvas.style.width = '100%';
+          gl.canvas.style.height = '100%';
           if (program) {
-            program.uniforms.uResolution.value = [width, height];
+            program.uniforms.uResolution.value = [pixelsWide, pixelsHigh];
           }
         }
 
