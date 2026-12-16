@@ -140,9 +140,14 @@ html, body {
 
 @media (max-width: 639px) {
   .portfolio-gooey-nav {
-    --gn-font: clamp(9px, 2.75vw, 12px) !important;
-    --gn-x: clamp(4px, calc(5vw - 12px), 12px) !important;
-    --gn-y: 12px !important;
+    --gn-pad: 3px !important;
+    --gn-font: clamp(8.5px, 2.45vw, 11.5px) !important;
+    --gn-x: clamp(4px, 1.3vw, 10px) !important;
+    --gn-y: 10px !important;
     --gn-gap: 1px !important;
+  }
+
+  .portfolio-gooey-nav ul {
+    flex-wrap: nowrap !important;
   }
 }

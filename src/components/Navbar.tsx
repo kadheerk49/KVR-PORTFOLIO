@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
 import GooeyNav from './GooeyNav';
 
 const navItems = [
@@ -13,15 +15,24 @@ const navItems = [
 const navColors = ['#38BDF8', '#A7F3D0', '#A855F7'];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const navigationTimer = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
+    const hero = document.getElementById('hero');
     const sections = navItems.map(({ href }) => document.getElementById(href.slice(1)));
 
     const update = () => {
-      setScrolled(window.scrollY > 24);
+      const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
+      setPastHero(hero ? heroBottom <= 88 : window.scrollY > window.innerHeight * 0.85);
       if (navigationTimer.current !== null) return;
 
       const midpoint = window.innerHeight / 2;
@@ -52,11 +63,35 @@ export function Navbar() {
   };
 
   return (
-    <header className={`portfolio-nav fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${scrolled ? 'border-white/10 bg-[#070916]/80 backdrop-blur-xl' : 'border-transparent bg-[#070916]/35'}`}>
-      <div className="mx-auto flex min-h-16 max-w-[90rem] items-center justify-center gap-4 px-2 sm:px-6 lg:justify-between lg:px-10">
-        <a href="#hero" aria-label="Kadheer Vel Raj N, back to top" className="hidden shrink-0 items-center gap-2.5 rounded-full text-sm font-semibold tracking-wide text-white hover:text-cyan-200 lg:inline-flex">
-          <img src="./images/kadheer-3d.webp" alt="" width={36} height={36} className="rounded-full border border-white/20 bg-slate-900 object-cover" />
-          KADHEER VEL RAJ N
+    <header className="portfolio-nav pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center bg-transparent px-2 pt-2 sm:px-6">
+      <motion.div
+        initial={false}
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                y: pastHero ? 8 : 0,
+                scale: pastHero ? 0.985 : 1,
+              }
+        }
+        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+        className={`pointer-events-auto relative flex min-h-12 max-w-full items-center justify-center overflow-hidden rounded-full border px-1.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 sm:min-h-14 sm:px-4 ${
+          pastHero
+            ? 'border-white/15 bg-white/[0.04] shadow-[0_8px_32px_rgba(0,0,0,0.28)] backdrop-blur-md'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <a
+          href="#hero"
+          aria-label="Back to top"
+          title="Back to top"
+          tabIndex={pastHero ? 0 : -1}
+          aria-hidden={!pastHero}
+          className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] text-cyan-100 transition-all duration-300 hover:border-cyan-200/50 hover:bg-cyan-300/15 hover:text-white ${
+            pastHero ? 'mr-1 h-7 w-7 opacity-100 sm:mr-1.5 sm:h-8 sm:w-8' : 'pointer-events-none mr-0 h-7 w-0 border-transparent opacity-0 sm:h-8'
+          }`}
+        >
+          <ArrowUp size={15} aria-hidden="true" />
         </a>
         <GooeyNav
           items={navItems}
@@ -65,7 +100,14 @@ export function Navbar() {
           colors={navColors}
           className="portfolio-gooey-nav"
         />
-      </div>
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: reduceMotion ? scrollYProgress : smoothProgress }}
+          className={`pointer-events-none absolute inset-x-4 bottom-0 h-[1.5px] origin-left rounded-full bg-gradient-to-r from-cyan-300/80 via-teal-200/80 to-indigo-400/80 transition-opacity duration-300 ${
+            pastHero ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </motion.div>
     </header>
   );
 }
